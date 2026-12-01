@@ -61,7 +61,7 @@ ViePreview lấy cảm hứng từ Preview của macOS nhưng tập trung vào v
 |---|---|---|
 | 📂 | **Duyệt thư mục** | Mở ảnh hoặc thư mục bằng ⌘O, kéo thả hay *Mở bằng* từ Finder; lưới thumbnail ⇄ xem từng ảnh bằng Space; tùy chọn gồm cả thư mục con |
 | 🎞️ | **Dải ảnh & điều hướng** | Filmstrip phía dưới, ← → / Home / End để lướt; giữ mức zoom và vị trí khi chuyển ảnh |
-| ↕️ | **Sắp xếp & tự cập nhật** | Theo tên, ngày sửa, ngày tạo, dung lượng, loại tệp; tự làm mới khi thư mục thay đổi trên đĩa |
+| ↕️ | **Sắp xếp & tự cập nhật** | Theo tên, ngày sửa, ngày tạo, dung lượng, định dạng; tự làm mới khi thư mục thay đổi trên đĩa |
 | ℹ️ | **Inspector** | Histogram, thông tin tệp, kích thước, hồ sơ màu, EXIF máy ảnh và GPS |
 | 🔤 | **Live Text & OCR** | Bôi đen chữ ngay trên ảnh; ⇧⌘C sao chép toàn bộ chữ nhận dạng được |
 | 🔍 | **So sánh 2–4 ảnh** | Đặt cạnh nhau, đồng bộ zoom và vị trí giữa các khung |
@@ -76,18 +76,24 @@ ViePreview lấy cảm hứng từ Preview của macOS nhưng tập trung vào v
 
 | | Định dạng | Ghi chú |
 |---|---|---|
-| **Mở / xem** | JPEG, PNG, HEIC, TIFF, GIF, WebP, BMP, RAW máy ảnh và mọi định dạng ImageIO đọc được | Giải mã nền, cache thumbnail và ảnh gốc trong RAM |
+| **Mở / xem** | JPEG, PNG, HEIC, TIFF, GIF, WebP, BMP, AVIF, JPEG XL, RAW máy ảnh — mọi định dạng ImageIO của macOS đọc được | Giải mã nền, cache thumbnail và ảnh gốc trong RAM |
 | **Lưu sau khi chỉnh** | JPEG, PNG, HEIC, TIFF | PNG/TIFF luôn không mất chất lượng; RAW, GIF, WebP luôn lưu thành bản sao |
 | **Xuất hàng loạt** | PNG, JPEG, HEIC, TIFF hoặc “giữ gốc” | “Giữ gốc” với RAW ra JPEG, với GIF/WebP ra PNG |
 
 Preset có sẵn:
 
-| Preset | Kết quả |
-|---|---|
-| Web | Cạnh dài 1600 px · JPEG 80% |
-| Gửi nhanh | Cạnh dài 1080 px · JPEG 75% |
-| Giữ cỡ | HEIC 85%, tiết kiệm dung lượng |
-| PNG sạch | PNG, xóa toàn bộ metadata |
+- Web · cạnh dài 1600px · JPEG 80%
+- Gửi nhanh · 1080px · JPEG 75%
+- Giữ cỡ · HEIC 85% (tiết kiệm dung lượng)
+- PNG · xóa toàn bộ metadata
+
+## Hạn chế đã biết
+
+- Trình chỉnh sửa chưa phóng to/thu nhỏ được và chú thích chưa có tay nắm để đổi kích thước.
+- Chữ chú thích luôn đứng thẳng khi xoay ảnh.
+- Lưu sau khi chỉnh sửa đưa ảnh 16-bit về 8-bit.
+- Chưa kéo ảnh từ ViePreview thả sang ứng dụng khác.
+- App Intent “Xuất ảnh theo preset” mới kiểm tra phần khai báo, chưa chạy thử trong app Phím tắt.
 
 ## Phím tắt
 
@@ -177,7 +183,7 @@ Bỏ `--publish` để chỉ tạo DMG trong `build/release/`. Cần commit và 
 | Phiên bản | Ngày | Nội dung chính |
 |---|---|---|
 | **0.1 (build 1)** | 02/12/2026 | Bản phát hành đầu tiên trên GitHub: DMG universal, script phát hành |
-| Giai đoạn 4 | 26/11/2026 | Xuất hàng loạt với preset, ước tính dung lượng, watermark; đổi tên hàng loạt có hoàn tác; App Intent cho Phím tắt |
-| Giai đoạn 3 | 26/11/2026 | Trình chỉnh sửa ảnh chụp màn hình: cắt, chú thích, làm mờ/pixelate, Live Text, OCR |
-| Giai đoạn 2 | 25/11/2026 | So sánh 2–4 ảnh với zoom đồng bộ; xóa vào Thùng rác có hoàn tác |
+| Giai đoạn 4 | 25–26/11/2026 | Xuất hàng loạt với preset, ước tính dung lượng, watermark; đổi tên hàng loạt có hoàn tác; App Intent cho Phím tắt |
+| Giai đoạn 3 | 25–26/11/2026 | Trình chỉnh sửa ảnh chụp màn hình: cắt, chú thích, làm mờ/pixelate, Live Text, OCR |
+| Giai đoạn 2 | 25–26/11/2026 | So sánh 2–4 ảnh với zoom đồng bộ; xóa vào Thùng rác có hoàn tác |
 | Giai đoạn 1 | 25/11/2026 | Trình duyệt thư mục: lưới thumbnail, xem từng ảnh, dải ảnh, Inspector |
