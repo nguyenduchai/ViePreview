@@ -47,16 +47,19 @@ if [[ -n "$DEVID_LINE" ]]; then
   TEAM=$(sed -E 's/.*\(([A-Z0-9]{10})\)".*/\1/' <<<"$DEVID_LINE")
   DISTRIBUTABLE=1
 else
-  IDENTITY=""
+  # Không có Developer ID thì ký ad-hoc: chứng chỉ Apple Development không giúp gì trên máy khác
+  # mà còn để lộ Apple ID (email) trong chữ ký của file phát hành.
+  IDENTITY="-"
+  TEAM=""
   DISTRIBUTABLE=0
-  warn "Không có chứng chỉ Developer ID Application — DMG chỉ mở được trên máy này, máy khác sẽ bị Gatekeeper chặn."
+  warn "Không có chứng chỉ Developer ID Application — ký ad-hoc; máy khác phải bấm \"Vẫn mở\" lần đầu."
 fi
 
 step "Build $APP $VERSION (Release)"
 rm -rf "$OUT" "$WORK"
 mkdir -p "$OUT" "$WORK"
-SIGN_ARGS=(OTHER_CODE_SIGN_FLAGS="--timestamp")
-[[ -n "$IDENTITY" ]] && SIGN_ARGS+=(CODE_SIGN_IDENTITY="$IDENTITY" DEVELOPMENT_TEAM="$TEAM")
+SIGN_ARGS=(CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="$IDENTITY" DEVELOPMENT_TEAM="$TEAM")
+[[ $DISTRIBUTABLE == 1 ]] && SIGN_ARGS+=(OTHER_CODE_SIGN_FLAGS="--timestamp")
 xcodebuild -project "$APP.xcodeproj" -scheme "$APP" -configuration Release \
   -destination "generic/platform=macOS" -derivedDataPath "$DERIVED" "${SIGN_ARGS[@]}" clean build | grep -E 'error:|warning: .*sign|\*\* BUILD' || true
 APP_PATH="$DERIVED/Build/Products/Release/$APP.app"
@@ -64,7 +67,7 @@ APP_PATH="$DERIVED/Build/Products/Release/$APP.app"
 
 step "Kiểm tra chữ ký app"
 codesign --verify --strict --deep "$APP_PATH"
-codesign -dvv "$APP_PATH" 2>&1 | grep -E '^Authority' | head -1
+codesign -dvv "$APP_PATH" 2>&1 | grep -E '^(Authority|Signature)=' | head -1
 lipo -archs "$APP_PATH/Contents/MacOS/$APP"
 
 step "Đóng gói DMG"
@@ -108,7 +111,11 @@ Yêu cầu macOS 26 trở lên."
 if [[ $NOTARIZED == 0 ]]; then
   NOTES+="
 
-> ⚠️ Bản này chưa được Apple notarize. Lần đầu mở: chuột phải vào app → **Mở**, hoặc vào **Cài đặt hệ thống → Quyền riêng tư & Bảo mật → Vẫn mở**."
+> ⚠️ **Bản này chưa được Apple notarize**, nên lần đầu mở macOS sẽ chặn. Cách mở:
+> 1. Mở ViePreview một lần (sẽ hiện cảnh báo) → bấm **Xong**.
+> 2. Vào **Cài đặt hệ thống → Quyền riêng tư & Bảo mật**, kéo xuống, bấm **Vẫn mở** → nhập mật khẩu máy.
+>
+> Hoặc chạy trong Terminal: \`xattr -dr com.apple.quarantine /Applications/$APP.app\`"
 fi
 if gh release view "$TAG" >/dev/null 2>&1; then
   gh release upload "$TAG" "$DMG" "$DMG.sha256" --clobber
