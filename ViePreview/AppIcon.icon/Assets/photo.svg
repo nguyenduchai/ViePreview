@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <g id="art" transform="translate(512 512) scale(1.12) translate(-512 -512)">
+  <!-- Khung ảnh: viền trắng, cửa sổ bên trong để lộ màu nền làm bầu trời -->
+  <path fill="#FFFFFF" fill-rule="evenodd" d="M332 318h428a60 60 0 0 1 60 60v340a60 60 0 0 1-60 60H332a60 60 0 0 1-60-60V378a60 60 0 0 1 60-60zM338 362a24 24 0 0 0-24 24v324a24 24 0 0 0 24 24h416a24 24 0 0 0 24-24V386a24 24 0 0 0-24-24z"/>
+  <!-- Dãy núi -->
+  <path fill="#FFFFFF" d="M314 734V664l134-138a20 20 0 0 1 28.7 0L574 626l62-60a20 20 0 0 1 28 0l114 112v56z"/>
+  </g>
+</svg>
