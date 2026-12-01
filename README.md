@@ -15,6 +15,12 @@ Duyệt cả thư mục ảnh · So sánh 2–4 ảnh · Chỉnh sửa ảnh ch�
 
 ---
 
+## 📥 Tải về
+
+Tải file **`ViePreview-x.y.dmg`** ở trang [Releases](../../releases/latest), mở ra rồi kéo **ViePreview** vào **Applications**. Yêu cầu macOS 26 trở lên.
+
+---
+
 ## ✨ Tính năng
 
 ### 📂 Duyệt thư mục
@@ -97,6 +103,15 @@ Chạy unit test của phần lõi:
 swift test --package-path Packages/ViePreviewCore
 ```
 
+Đóng gói DMG để phát hành (ký số, notarize, đăng GitHub Release):
+
+```bash
+scripts/release.sh            # chỉ tạo build/release/ViePreview-<version>.dmg
+scripts/release.sh --publish  # tạo và đăng lên GitHub Release v<version>
+```
+
+Muốn người khác mở được ngay mà không bị Gatekeeper chặn, máy cần có chứng chỉ **Developer ID Application** và hồ sơ notarize (`xcrun notarytool store-credentials ViePreview …`). Chi tiết ở đầu [scripts/release.sh](scripts/release.sh).
+
 > Muốn đặt ViePreview làm trình xem mặc định: **Cài đặt (⌘,) → Chung → Trình xem mặc định**, hoặc Finder → *Lấy thông tin* → *Mở bằng*.
 
 ---
@@ -120,6 +135,7 @@ ViePreview/
 ├── Packages/ViePreviewCore/    # Swift Package: giải mã, cache, metadata,
 │                               # quét thư mục, xuất ảnh, batch — kèm test
 ├── Config/Info.plist           # Đăng ký loại tệp (ảnh, thư mục)
+├── scripts/release.sh          # Build → ký → DMG → notarize → GitHub Release
 └── ViePreview.xcodeproj
 ```
 
