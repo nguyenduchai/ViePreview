@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Commit từ Xcode/Terminal cũng được đẩy lên GitHub ngay (chạy nền, không làm chậm commit).
+[[ -n "${VIEPREVIEW_NO_AUTOPUSH:-}" ]] && exit 0
+git symbolic-ref -q HEAD >/dev/null || exit 0
+( git push -q origin "$(git symbolic-ref --short HEAD)" >/dev/null 2>&1 & )
+exit 0

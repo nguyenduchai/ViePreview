@@ -160,12 +160,30 @@ ViePreview/
 │   └── Sources/ViePreviewCore/   Giải mã, cache, metadata, quét & theo dõi thư mục,
 │                                 chú thích, xuất ảnh, batch, Thùng rác
 ├── Config/Info.plist             Đăng ký loại tệp (ảnh, thư mục)
+├── scripts/ship.sh               Chốt build: tăng phiên bản → Release DMG → cài /Applications
 ├── scripts/release.sh            Build → ký → DMG → notarize → GitHub Release
+├── scripts/install.sh            Cài vào /Applications, xoá mọi bản cũ
+├── scripts/auto-push.sh          Tự commit + đẩy thay đổi lên GitHub
 ├── docs/images/                  Hình minh họa cho README
 └── ViePreview.xcodeproj
 ```
 
 ## Phát hành
+
+### Chốt build (một lệnh)
+
+```bash
+scripts/ship.sh
+```
+
+Lệnh này đẩy mọi thay đổi còn dở lên GitHub, tăng phiên bản (`0.1` → `0.1.1` → `0.1.2`…, build number +1), đăng DMG mới lên GitHub Release `v<phiên bản>`, rồi cài app vào `/Applications` — xoá mọi bản ViePreview cũ và các bản build còn sót, đăng ký lại LaunchServices để chỉ còn đúng một bản. Dùng `scripts/ship.sh 0.2` để đặt phiên bản cụ thể, hoặc `--no-bump` để giữ phiên bản và ghi đè DMG của release hiện tại.
+
+### Tự động đẩy lên GitHub
+
+- Cuối mỗi lượt làm việc của Claude Code, hook `Stop` trong `.claude/settings.json` chạy `scripts/auto-push.sh`: commit mọi thay đổi còn lại và `git push`.
+- Commit từ Xcode hay Terminal được đẩy ngay nhờ hook `.githooks/post-commit`. Sau khi clone, bật một lần: `git config core.hooksPath .githooks`.
+
+### Chỉ đóng gói DMG
 
 Đóng gói DMG và phát hành lên GitHub bằng một lệnh. Script build universal (Apple Silicon + Intel), kiểm tra chữ ký, tạo DMG kèm lối tắt Applications và SHA-256, rồi gắn tag `v<phiên bản>` và tạo Release có hướng dẫn mở lần đầu:
 
